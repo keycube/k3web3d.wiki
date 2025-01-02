@@ -25,13 +25,13 @@ This GitHub Wiki serves as a detailed documentation for the 3D Keycube Visualiza
 | Variable           | Type            | Description                                              | Example/Default           | Line Number |
 |--------------------|-----------------|----------------------------------------------------------|---------------------------|-------------|
 | `currentCamera`    | `THREE.Camera` | Tracks the currently active camera.                      | `perspectiveCamera`       | 38          |
+| `lastInteractionTime`| `Integer`    | Timestamp of the last user interaction.                  | `Date.now()`              | 40          |
+| `idleTimeout`      | `Integer`      | Duration in seconds before idle animations start.         | `5`                       | 46          |
+| `isExploded`       | `Boolean`      | Indicates whether the keyboard is exploded.              | `false`                   | 92          |
+| `targetPositions`  | `Map`          | Maps objects to explosion target positions.              | Initialized dynamically.  | 95          |
 | `keys`             | `Array`        | Stores all key meshes for interaction.                   | `[]`                      | 127          |
 | `color`            | `String`       | Default emissive color for key materials.                | `"#0000FF"`             | 129          |
 | `clickColor`       | `String`       | Emissive color when a key is pressed.                    | `"#FFFFFF"`             | 130          |
-| `targetPositions`  | `Map`          | Maps objects to explosion target positions.              | Initialized dynamically.  | 95          |
-| `isExploded`       | `Boolean`      | Indicates whether the keyboard is exploded.              | `false`                   | 92          |
-| `lastInteractionTime`| `Integer`    | Timestamp of the last user interaction.                  | `Date.now()`              | 40          |
-| `idleTimeout`      | `Integer`      | Duration in seconds before idle animations start.         | `5`                       | 46          |
 
 ---
 
