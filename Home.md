@@ -9,9 +9,8 @@
 4. [Camera Configuration](#camera-configuration)
 5. [Lighting Configuration](#lighting-configuration)
 6. [Key Features](#key-features)
-7. [Getting Started](#getting-started)
-8. [Dependencies](#dependencies)
-9. [Credits](#credits)
+7. [Dependencies](#dependencies)
+8. [Credits](#credits)
 
 ---
 
@@ -46,7 +45,7 @@ This GitHub Wiki serves as a detailed documentation for the 3D Keycube Visualiza
   4. Stores keys in the global `keys` array.
 - **Detailed Explanation**:
   This method utilizes the grid layout on plates to position keycap models. Glow effects are derived from the `FakeGlowMaterial` configured in `config.json`. Interaction properties are attached dynamically.
-- **Location in Code**: Lines 215–278
+- **Location in Code**: Lines 170–396
 - **Example Usage**:
   ```javascript
   createKeysForPlates();
@@ -60,7 +59,7 @@ This GitHub Wiki serves as a detailed documentation for the 3D Keycube Visualiza
   2. Calculates directional vectors from the center.
   3. Updates `targetPositions` map based on `isExploded` state.
   4. Animates objects to their respective positions.
-- **Location in Code**: Lines 290–320
+- **Location in Code**: Lines 97–125
 - **Example Usage**:
   ```javascript
   explodeModel();
@@ -80,7 +79,7 @@ This GitHub Wiki serves as a detailed documentation for the 3D Keycube Visualiza
   2. Creates a `TextGeometry` object.
   3. Centers and positions the text based on parameters.
   4. Adds the text to the scene.
-- **Location in Code**: Lines 350–412
+- **Location in Code**: Lines 134–167
 - **Example Usage**:
   ```javascript
   textForKey(1, 0.2, new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, 0), "key_1_text");
@@ -92,7 +91,7 @@ This GitHub Wiki serves as a detailed documentation for the 3D Keycube Visualiza
 - **Steps**:
   1. Checks for idle state based on `lastInteractionTime`.
   2. Applies incremental sinusoidal adjustments to camera position.
-- **Location in Code**: Lines 420–452
+- **Location in Code**: Lines 47–57
 - **Example Usage**:
   ```javascript
   animateIdleCamera();
@@ -102,20 +101,20 @@ This GitHub Wiki serves as a detailed documentation for the 3D Keycube Visualiza
 
 ## Camera Configuration
 ### Perspective Camera
-| Property       | Value | Line Number |
-|----------------|-------|-------------|
-| Field of View  | `75`  | 123         |
-| Near Clip Plane| `0.1` | 124         |
-| Far Clip Plane | `1000`| 125         |
-| Position       | `[5, 5, 10]`| 126 |
+| Property       | Value |
+|----------------|-------|
+| Field of View  | `75`  |
+| Near Clip Plane| `0.1` |
+| Far Clip Plane | `1000`|
+| Position       | `[5, 5, 10]`|
 
 ### Orthographic Camera
-| Property       | Value | Line Number |
-|----------------|-------|-------------|
-| Size           | `10`  | 132         |
-| Near Clip Plane| `0.1` | 133         |
-| Far Clip Plane | `1000`| 134         |
-| Position       | `[5, 5, 10]`| 135 |
+| Property       | Value |
+|----------------|-------|
+| Size           | `10`  |
+| Near Clip Plane| `0.1` |
+| Far Clip Plane | `1000`|
+| Position       | `[5, 5, 10]`|
 
 ---
 
@@ -125,9 +124,9 @@ Lighting in the system is configurable through parameters defined in `config.jso
 ### Light Sources
 | Light Type           | Description                                     | Line Number |
 |----------------------|-------------------------------------------------|-------------|
-| `AmbientLight`       | Provides general illumination.                 | 800         |
-| `DirectionalLight`   | Simulates sunlight with directional shadows.   | 810         |
-| `SpecularLight`      | Creates highlights and reflections.            | 820         |
+| `AmbientLight`       | Provides general illumination.                 | 757         |
+| `DirectionalLight`   | Simulates sunlight with directional shadows.   | 760         |
+| `SpecularLight`      | Creates highlights and reflections.            | 769         |
 
 ### Configurable Parameters
 | Light Type           | Property            | Description                        | Example Value |
@@ -145,41 +144,20 @@ To adjust these settings, modify the corresponding values in the `lighting` obje
 ---
 
 ## Key Features
-1. **Interactive Keyboard**:
+1. **Interactive Keyboard: ² **:
    - Real-time key pressing with glowing and position animations.
-   - Enhanced user feedback with dynamic emissive material changes.
-2. **Explosion Effect**:
+2. **Explosion Effect: a **:
    - Visual disassembly of keyboard components.
-   - Controlled regrouping for interaction reset.
-3. **ASCII Rendering**:
+3. **ASCII Rendering: e **:
    - Converts the 3D scene into ASCII art with configurable options.
-   - Enabled using the `E` key for stylized rendering.
-4. **Idle Camera Animation**:
+4. **Idle Camera Animation: auto**:
    - Activates smooth, cyclical motion after inactivity.
-   - Engages users visually even during downtime.
-
----
-
-## Getting Started
-### Installation
-| Step | Command/Action              |
-|------|-----------------------------|
-| 1    | Clone repository.           |
-| 2    | Install dependencies: `npm install`. |
-| 3    | Ensure models/textures are placed correctly. |
-
-### Running the System
-| Action                | Description                  |
-|-----------------------|------------------------------|
-| Start server          | Use tools like `http-server`. |
-| Open project in browser| Navigate to the server URL. |
-| Key interactions      | Refer to Key Features for functionality. |
 
 ---
 
 ## Dependencies
 
-The following libraries and tools are required to run the 3D Keyboard Visualization System:
+The following libraries and tools are required:
 
 ### Libraries
 | Library       | Purpose                                            | Version |
@@ -191,19 +169,12 @@ The following libraries and tools are required to run the 3D Keyboard Visualizat
 | `OrbitControls`| Enables mouse-based camera navigation.            | Built-in |
 | `FontLoader`  | Loads font files for text rendering in the scene.  | Built-in |
 
-> **Note**: To load `.stl` models, uncomment the `STLLoader` code block (Lines 500–520) and comment out the `GLTFLoader` code block (Lines 530–550). Reverse this process to use `.gltf` models.
-
-### Tools
-| Tool              | Purpose                     |
-|-------------------|-----------------------------|
-| `http-server`     | Runs a local server for testing. |
-| `npm`             | Installs project dependencies. |
+> **Note**: To load `.stl` models, uncomment the `STLLoader` code block (Lines 480–613) and comment out the `GLTFLoader` code block (Lines 618–755). Reverse this process to use `.gltf` models.
 
 ---
 
 ## Credits
 - **Author**: MOISIS Nolann
-- **Contributors**: Community support through GitHub issues and pull requests.
 
 
 
