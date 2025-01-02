@@ -4,18 +4,48 @@
 
 ## Table of Contents
 1. [Overview](#overview)
-2. [Variables](#variables)
-3. [Methods](#methods)
-4. [Camera Configuration](#camera-configuration)
-5. [Lighting Configuration](#lighting-configuration)
-6. [Key Features](#key-features)
-7. [Dependencies](#dependencies)
-8. [Credits](#credits)
+2. [Project Structure](#project-structure)
+3. [Variables](#variables)
+4. [Methods](#methods)
+5. [Camera Configuration](#camera-configuration)
+6. [Lighting Configuration](#lighting-configuration)
+7. [Key Features](#key-features)
+8. [Dependencies](#dependencies)
+9. [Credits](#credits)
 
 ---
 
 ## Overview
 This GitHub Wiki serves as a detailed documentation for the 3D Keycube Visualization System. Each section provides an in-depth exploration of variables, methods, and configurations used in the project, enabling developers to extend and modify the system effectively.
+
+---
+
+## Project Structure
+### Folder Structure:
+```
+|-- config.json
+|-- main.js
+|-- model_stl/
+|   |-- keycap.stl
+|   |-- switch.stl
+|   |-- ...
+|-- model_glb/
+|   |-- keycap.glb
+|   |-- switch.glb
+|   |-- ...
+|-- wood/
+|   |-- wooddiff.jpg
+|   |-- ...
+|-- metal/
+|   |-- hexdiff.jpg
+|   |-- ...
+```
+
+### Key Files:
+- **config.json**: Configuration file defining parameters for camera, models, lighting, and materials.
+- **main.js**: Core script implementing the 3D visualization logic.
+- **model_stl/** and **model_glb/**: Directories containing STL and GLTF models.
+- **wood/** and **metal/**: Contains texture files used for materials.
 
 ---
 
