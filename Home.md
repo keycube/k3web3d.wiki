@@ -97,6 +97,40 @@ This GitHub Wiki serves as a detailed documentation for the 3D Keycube Visualiza
   animateIdleCamera();
   ```
 
+### Loaders
+- **STLLoader**
+  - **Description**: Loads `.stl` models for visualization.
+  - **Steps**:
+    1. Use the `STLLoader` class from Three.js.
+    2. Call the `load()` method with the path to the `.stl` file.
+    3. The loader parses the model and creates a `THREE.Mesh`.
+    4. Add the mesh to the scene and apply materials as required.
+  - **Location in Code**: Lines 480–613
+  - **Example Usage**:
+    ```javascript
+    loader.load('models/keycap.stl', function (geometry) {
+      const material = new THREE.MeshStandardMaterial({ color: 0xff0000 });
+      const mesh = new THREE.Mesh(geometry, material);
+      scene.add(mesh);
+    });
+    ```
+
+- **GLTFLoader**
+  - **Description**: Loads `.gltf` models for visualization.
+  - **Steps**:
+    1. Use the `GLTFLoader` class from Three.js.
+    2. Call the `load()` method with the path to the `.gltf` file.
+    3. The loader parses the model and creates a `THREE.Object3D`.
+    4. Add the object to the scene and apply any additional settings.
+  - **Location in Code**: Lines 618–755
+  - **Example Usage**:
+    ```javascript
+    gltfLoader.load('models/keycap.gltf', function (gltf) {
+      const object = gltf.scene;
+      scene.add(object);
+    });
+    ```
+
 ---
 
 ## Camera Configuration
@@ -144,11 +178,11 @@ To adjust these settings, modify the corresponding values in the `lighting` obje
 ---
 
 ## Key Features
-1. **Interactive Keyboard: ² **:
+1. **Interactive Keyboard: ²**:
    - Real-time key pressing with glowing and position animations.
-2. **Explosion Effect: a **:
+2. **Explosion Effect: a**:
    - Visual disassembly of keyboard components.
-3. **ASCII Rendering: e **:
+3. **ASCII Rendering: e**:
    - Converts the 3D scene into ASCII art with configurable options.
 4. **Idle Camera Animation: auto**:
    - Activates smooth, cyclical motion after inactivity.
